@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Ewan</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+body {
+  background: linear-gradient(135deg, #ff758c, #ff7eb3);
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Segoe UI', sans-serif;
+  color: white;
+}
+
+.card {
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(8px);
+  padding: 40px;
+  border-radius: 20px;
+  box-shadow: 0 0 20px rgba(0,0,0,0.25);
+  width: 400px;
+}
+
+.btn-love {
+  border-radius: 25px;
+  padding: 10px 25px;
+  font-weight: bold;
+}
+
+.modal-content {
+  border-radius: 15px;
+  background: #fff;
+  color: #333;
+  font-family: 'Segoe UI', sans-serif;
+  text-align: center;
+}
+
+.modal-content h5 {
+  color: #ff1303;
+  font-weight: bold;
+}
+
+.modal-content p {
+  color: #444;
+  margin-top: 10px;
+  margin-bottom: 20px;
+}
+
+.modal-content button {
+  border-radius: 25px;
+  padding: 6px 20px;
+  font-weight: bold;
+}
+</style>
+
+</head>
+<body>
+
+<div class="card text-center">
+  <h2 id="noMsg"></h2>
+
+  <p>Please tell me why you said no?</p>
+  <input id="reason" class="form-control w-75 mx-auto" autocomplete="off">
+
+  <button onclick="retry()" class="btn btn-warning btn-love mt-3">Submit</button>
+</div>
+
+<div class="modal fade" id="alertModal" tabindex="-1" data-bs-backdrop="static" data-bs-keyboard="false">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content p-4">
+      <h5 id="alertTitle"></h5>
+      <p id="alertText"></p>
+      <button class="btn btn-warning" data-bs-dismiss="modal">OK</button>
+    </div>
+  </div>
+</div>
+
+<script>
+let name = localStorage.getItem("crushName") || "Sweetheart";
+document.getElementById("noMsg").innerText = "Oh no " + name;
+
+localStorage.removeItem("crushName");
+
+function showModal(title, text) {
+  document.getElementById("alertTitle").innerText = title;
+  document.getElementById("alertText").innerText = text;
+  let modal = new bootstrap.Modal(document.getElementById("alertModal"));
+  modal.show();
+}
+
+function retry() {
+  let reason = document.getElementById("reason").value.trim();
+
+  if(reason === "") {
+    showModal("Wait!", "You have to tell me why");
+    return;
+  }
+
+  showModal("Hmm...", "That's not a good enough reason. Let's try again!");
+
+  document.querySelector("#alertModal .btn").addEventListener("click", () => {
+    window.location.href = "index.html";
+  }, { once: true });
+}
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

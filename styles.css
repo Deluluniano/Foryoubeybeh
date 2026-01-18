@@ -1,0 +1,25 @@
+body {
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Segoe UI', sans-serif;
+    color: white;
+}
+
+.card {
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(8px);
+    border-radius: 20px;
+    padding: 30px;
+    text-align: center;
+}
+
+.scene {
+    perspective: 800px;
+    width: 200px;
+    height: 130px;
+    margin: 30px auto;
+}
+

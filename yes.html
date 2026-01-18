@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ewan</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+:root{
+  --primary: #fff;
+  --bg-color: rgb(5, 53, 61);
+  --envelope-tab: #ff1303;
+  --envelope-back: #ff4f4f; 
+  --shadow-color: rgba(0, 0, 0, 0.2);
+  --txt-color: #444;
+}
+
+body {
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Segoe UI', sans-serif;
+    color: white;
+    margin: 0;
+}
+
+.card {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(8px); 
+    border-radius: 20px;
+    padding: 40px 30px;
+    display: flex;
+    align-items: center;
+    box-shadow: 0 0 20px rgba(0,0,0,0.2);
+}
+#bouquet {
+  font-size: 80px;
+  margin-bottom: 30px;
+  animation: pop 1s ease-out forwards;
+}
+@keyframes pop {
+  0% {transform: scale(0);}
+  100% {transform: scale(1);}
+}
+
+.envelope-wrapper {
+  position: relative;
+  width: 300px;
+  height: 180px; 
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end; 
+  margin-top: 20px;
+}
+
+.envelope {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.envelope::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0; right:0; margin: 0 auto;
+  z-index: 1;
+  border-top: 100px solid var(--envelope-tab);
+  border-left: 150px solid transparent;
+  border-right: 150px solid transparent;
+  transform-origin: top;
+  transition: transform 0.6s ease;
+}
+
+.envelope::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0; right:0; margin: 0 auto;
+  z-index: 3;
+  width: 0;
+  height: 0;
+  border-top: 100px solid transparent;
+  border-left: 150px solid var(--envelope-back);
+  border-right: 150px solid var(--envelope-back);
+  border-bottom: 80px solid var(--envelope-back);
+}
+
+.letter {
+  position: absolute;
+  left: 50%;
+  bottom: 0px; 
+  width: 60%;
+  height: 60%;
+  background: var(--primary);
+  text-align: center;
+  box-shadow: 0 0 5px var(--shadow-color);
+  border-radius: 4px;
+  padding: 10px;
+  transform: translateX(-50%) scale(1);
+  transition: transform 0.6s ease, bottom 0.6s ease;
+  cursor: pointer;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Brush Script MT', cursive;
+  font-size: 14px;
+  line-height: 1.5;
+  user-select: none;
+}
+
+.heart {
+  position: absolute;
+  bottom: 65px; 
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 35px;
+  z-index: 4;
+  transition: transform 0.3s ease;
+}
+
+.envelope-wrapper:hover .heart,
+.envelope-wrapper.flap .heart {
+  transform: translateX(-50%) rotate(-20deg) scale(1.2);
+}
+
+.envelope-wrapper:hover .envelope::before,
+.envelope-wrapper.flap .envelope::before {
+  transform: rotateX(180deg);
+}
+.envelope-wrapper:hover .letter,
+.envelope-wrapper.flap .letter {
+  bottom: 100px;
+  transform: translateX(-50%) scale(1.3);
+}
+
+.curvy-text {
+  font-family: 'Brush Script MT', cursive;
+  font-size: 18px;
+  color: #444;
+  text-align: center;
+  line-height: 1.6;
+}
+.modal-content h4 {
+  color: black;
+  font-family: 'Brush Script MT', cursive;
+}
+
+</style>
+</head>
+<body>
+<div class="card">
+    <h1 id="yesMsg"></h1>
+
+    <div id="bouquet">💐</div>
+
+    <div class="envelope-wrapper">
+        <div class="envelope">
+            <div class="letter" id="letter">Click me</div>
+            <div class="heart">❤️</div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="alertModal" data-bs-backdrop="static" data-bs-keyboard="false">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content text-center p-4">
+      <h5 id="alertTitle" style="color:#ff1303;"></h5>
+      <p id="alertText" class="text-dark"></p>
+      <button class="btn btn-primary" data-bs-dismiss="modal">OK</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="letterModal">
+  <div class="modal-dialog">
+    <div class="modal-content p-4 text-center">
+      <h4>For You, mi amore</h4>
+      <p id="modalLetterContent" class="curvy-text"></p>
+      <button class="btn btn-primary mt-2" data-bs-dismiss="modal">Close</button>
+    </div>
+  </div>
+</div>
+
+<script>
+let name = localStorage.getItem("crushName") || "Sweetheart";
+document.getElementById("yesMsg").innerHTML = `You said YES, ${name}! 💘`;
+
+document.addEventListener('DOMContentLoaded', () => {
+    const envelopeWrapper = document.querySelector('.envelope-wrapper');
+    const letter = document.getElementById('letter');
+    const modalLetterContent = document.getElementById('modalLetterContent');
+
+    const letterHTML = `
+        Dear ${name},<br><br>
+       I'm selfish, impatient and a little insecure.<br> 
+       I make mistakes, I am out of control and at times hard to handle.<br> 
+       But if you can't handle me at my worst,<br> 
+       then you sure as hell don't deserve me at my best.<br><br>
+        Your Lover.
+    `;
+    modalLetterContent.innerHTML = letterHTML;
+
+    envelopeWrapper.addEventListener('click', () => {
+        envelopeWrapper.classList.toggle('flap');
+    });
+
+    letter.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const modal = new bootstrap.Modal(document.getElementById('letterModal'));
+        modal.show();
+    });
+});
+
+function showAlert(title, text){
+  document.getElementById("alertTitle").innerText = title;
+  document.getElementById("alertText").innerText = text;
+  new bootstrap.Modal(document.getElementById("alertModal")).show();
+}
+</script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
